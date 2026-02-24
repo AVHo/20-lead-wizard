@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Home Buyer Quiz</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <!-- Cloudflare Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <header class="header">
+        <div class="brand">Home Match</div>
+        <div class="progress">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div id="stepLabel" class="step-label"></div>
+      </header>
+
+      <section id="steps">
+
+        <!-- Step 1 -->
+        <div class="step" data-step="1">
+          <h1>What Type Of Home Do You Want?</h1>
+          <p class="sub">Choose one.</p>
+
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="HomeType" value="Single family" />
+              <span>Single family</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="HomeType" value="Multi-family" />
+              <span>Multi-family</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="HomeType" value="Mixed-Use" />
+              <span>Mixed-Use</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="HomeType" value="Coop" />
+              <span>Coop</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="HomeType" value="Condo" />
+              <span>Condo</span>
+            </label>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="step" data-step="2">
+        <h1>How Many Bedrooms and Bathrooms Minimum?</h1>
+
+        <div class="slider-block">
+            <div class="slider-row">
+            <label>Bedrooms: <strong id="bedroomsValue">1</strong></label>
+            <input id="Bedrooms" type="range" min="0" max="10" step="1" value="1" />
+            <div class="hint">0 = Studio</div>
+            </div>
+
+            <div class="slider-row">
+            <label>Bathrooms: <strong id="bathroomsValue">1</strong></label>
+            <input id="Bathrooms" type="range" min="0" max="10" step="1" value="1" />
+            <div class="hint">0 allowed</div>
+            </div>
+
+            <button id="step2Next" class="btn primary">Continue</button>
+        </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" data-step="3">
+          <h1>How Soon Are You Looking To Buy?</h1>
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="BuyTimeline" value="< month" />
+              <span>&lt; month</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="BuyTimeline" value="1-3 months" />
+              <span>1-3 months</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="BuyTimeline" value="4-6 months" />
+              <span>4-6 months</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="BuyTimeline" value="6-12 months" />
+              <span>6-12 months</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step" data-step="4">
+        <h1>What Is Your Budget?</h1>
+
+        <div class="slider-row">
+            <label>Budget: <strong id="budgetValue">$150,000</strong></label>
+            <input id="Budget" type="range" min="150000" max="5000000" step="5000" value="150000" />
+            <div class="hint">$150,000 to $5,000,000</div>
+        </div>
+
+        <button id="step4Next" class="btn primary">Continue</button>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step" data-step="5">
+          <h1>Are You PreQualified?</h1>
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="PreQualified" value="Yes" />
+              <span>Yes</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="PreQualified" value="No" />
+              <span>No</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step" data-step="6">
+          <h1>Location</h1>
+          <p class="sub">Optional neighborhood preferences:</p>
+
+          <div class="location-block">
+            <div class="loc-row">
+              <div class="loc-name">Brooklyn</div>
+              <input id="Neighborhood_Brooklyn" type="text" placeholder="Neighborhood (optional)" />
+            </div>
+            <div class="loc-row">
+              <div class="loc-name">Queens</div>
+              <input id="Neighborhood_Queens" type="text" placeholder="Neighborhood (optional)" />
+            </div>
+            <div class="loc-row">
+              <div class="loc-name">Manhattan</div>
+              <input id="Neighborhood_Manhattan" type="text" placeholder="Neighborhood (optional)" />
+            </div>
+          </div>
+
+          <button id="locationsNext" class="btn">Continue</button>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="step" data-step="7">
+          <h1>Contact Information</h1>
+          <p class="sub">We’ll text you a code to confirm your number.</p>
+
+          <div class="form-grid">
+            <label>
+              Full Name
+              <input id="FullName" type="text" autocomplete="name" placeholder="Jane Doe" />
+            </label>
+
+            <label>
+              Phone
+              <input id="Phone" type="tel" autocomplete="tel" placeholder="+1 212 555 1234" />
+            </label>
+
+            <label>
+              Email
+              <input id="Email" type="email" autocomplete="email" placeholder="jane@email.com" />
+            </label>
+          </div>
+
+          <!-- Turnstile widget -->
+          <div class="turnstile-wrap">
+            <div class="cf-turnstile" data-sitekey="__TURNSTILE_SITE_KEY__"></div>
+          </div>
+
+          <div class="verify-row">
+            <button id="sendCodeBtn" class="btn">Send SMS Code</button>
+            <span id="sendStatus" class="status"></span>
+          </div>
+
+          <div id="codeBlock" class="code-block hidden">
+            <label>
+              Enter Code
+              <input id="Code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+            </label>
+            <button id="verifyBtn" class="btn primary">Verify & Submit</button>
+            <span id="verifyStatus" class="status"></span>
+          </div>
+
+          <p class="fineprint">
+            By submitting, you agree to be contacted about your home search.
+          </p>
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        <button id="backBtn" class="btn ghost">Back</button>
+        <button id="restartBtn" class="btn ghost">Restart</button>
+      </footer>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
